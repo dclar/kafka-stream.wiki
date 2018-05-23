@@ -123,8 +123,7 @@ flatMap指对KStream的流中，对每一个<key,value>的数据进行key或者v
 ## KStream → KStream  
 
 输入数据：
-<null,"test">  
-<null,"filter my love">
+<null, "Hello">
 
 ### 代码样例
 
@@ -144,6 +143,11 @@ flatMap指对KStream的流中，对每一个<key,value>的数据进行key或者v
                     // flatmap对于<key,value>的key和value都可以进行数值的改变
                     (key, value) -> {
                         List<KeyValue<Object, String>> result = new LinkedList<>();
+                        // 返回的类型是一个List<KeyValue<Object, String>>的类型
+                        // 对于输入的一个内容，进行两个<key,value>的输出
+                        // 第一个为 <"Hello", "1000">
+                        // 第二个为 <"hello", "9000">
+                        // 流数据返回成为两个<key, value>数据，详细请参考测试结果
                         result.add(KeyValue.pair(value.toUpperCase(), "1000"));
                         result.add(KeyValue.pair(value.toLowerCase(), "9000"));
                         return result;
@@ -155,5 +159,11 @@ flatMap指对KStream的流中，对每一个<key,value>的数据进行key或者v
 ```
 ### 测试结果
 
-
+``` 
+key:   null | value: Hello
+key:   HELLO | value: 1000
+key:   hello | value: 9000
+2018-05-23 16:44:53.870  INFO 96170 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=hello, count=1, start=Wed May 23 16:43:20 CST 2018, end=Wed May 23 16:45:00 CST 2018)
+```
 # 
+
