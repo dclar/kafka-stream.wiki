@@ -11,6 +11,8 @@ Branch的核心作用是对Stream进行数组的split。对于符合要求的Str
 
 ## KStream → KStream[]
 
+### 代码样例
+
 考虑输入数据为以下的key-value
 
 <null,"A">  
@@ -59,5 +61,55 @@ Branch的核心作用是对Stream进行数组的split。对于符合要求的Str
 
         }
     }
+```
+
+### 测试输出
+
+``` shell
+key:   null
+value: A
+2018-05-23 11:38:17.457  INFO 94109 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=a, count=1, start=Wed May 23 11:36:40 CST 2018, end=Wed May 23 11:38:20 CST 2018)
+key:   null
+value: B
+2018-05-23 11:38:22.745  INFO 94109 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=b, count=1, start=Wed May 23 11:38:20 CST 2018, end=Wed May 23 11:40:00 CST 2018)
+2018-05-23 11:38:24.834  INFO 94109 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=you, count=1, start=Wed May 23 11:38:20 CST 2018, end=Wed May 23 11:40:00 CST 2018)
+```
+
+# Filter
+
+对于数据的Filter处理。
+
+## KStream → KStream
+
+输入内容：
+<null, "filter your love">
+
+### 代码样例
+
+``` java
+        /**
+         * Filter
+         *
+         * @param stream
+         */
+        void filter(KStream<Object, String> stream) {
+            KStream<Object, String> onlyPositives = stream.filter((key, value) ->
+                    // 仅仅会输出由“filter”开头的文字序列，如<null,"filter my sentences">
+                    value.startsWith("filter")
+            );
+            print(onlyPositives);
+        }
+
+
+```
+
+### 测试结果
+
+``` 
+key:   null
+value: filter your love
+2018-05-23 13:23:05.834  INFO 94613 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=filter, count=1, start=Wed May 23 13:21:40 CST 2018, end=Wed May 23 13:23:20 CST 2018)
+2018-05-23 13:23:05.834  INFO 94613 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=your, count=1, start=Wed May 23 13:21:40 CST 2018, end=Wed May 23 13:23:20 CST 2018)
+2018-05-23 13:23:05.834  INFO 94613 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=love, count=1, start=Wed May 23 13:21:40 CST 2018, end=Wed May 23 13:23:20 CST 2018)
 ```
 
