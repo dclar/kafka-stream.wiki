@@ -6,14 +6,14 @@
 
 
 # Branch 
-
+#### KStream → KStream[]
 Branch的核心作用是对Stream进行数组的split。对于符合要求的Stream进行返回，对于不符合的Stream直接丢掉。
 
-## KStream → KStream[]
+
 
 ### 代码样例
 
-考虑输入数据为以下的key-value
+#### 输入内容
 
 <null,"A">  
 <null,"B">  
@@ -76,16 +76,14 @@ value: B
 ```
 
 # Filter
-
+#### KStream → KStream
 对于数据的Filter处理。
 
-## KStream → KStream
 
-输入内容：
-<null, "filter your love">
 
 ### 代码样例
-
+#### 输入内容：
+<null, "filter your love">
 ``` java
         /**
          * Filter
@@ -117,15 +115,12 @@ value: filter your love
 Filter的 `Not` 操作，代码样例省略
 
 # flatMap
-
+#### KStream → KStream  
 flatMap指对KStream的流中，对每一个<key,value>的数据进行key或者value的修改，并且可以修改其type。
 
-## KStream → KStream  
-
-输入数据：
-<null, "Hello">
-
 ### 代码样例
+#### 输入内容
+<null, "Hello">
 
 ``` java
         /**
@@ -165,5 +160,55 @@ key:   HELLO | value: 1000
 key:   hello | value: 9000
 2018-05-23 16:44:53.870  INFO 96170 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=hello, count=1, start=Wed May 23 16:43:20 CST 2018, end=Wed May 23 16:45:00 CST 2018)
 ```
-# 
+# FlatMapValues
+
+#### 
+类似于flatMap操作，但是这个操作只针对于value进行修改
+
+### 代码样例
+
+#### 输入内容
+
+<null, "this is a sentence and we can flat map vlalues">
+
+``` java
+ /**
+         * FlatMapValues
+         *
+         * @param stream
+         */
+        private void flatMapValues(KStream<Object, String> stream) {
+            // 对<key, value> 的value进行再次英文分词操作
+            KStream<Object, String> words = stream.flatMapValues(value -> Arrays.asList(value.split("\\s+")));
+            print(words);
+        }
+```
+
+#### 测试结果
+
+``` 
+key:   null | value: this
+key:   null | value: is
+key:   null | value: a
+key:   null | value: sentence
+key:   null | value: and
+key:   null | value: we
+key:   null | value: can
+key:   null | value: flat
+key:   null | value: map
+key:   null | value: vlalues
+2018-05-23 23:22:34.876  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=this, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.900  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=is, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.901  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=a, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.902  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=sentence, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.902  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=and, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.902  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=we, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.902  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=can, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.903  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=flat, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.903  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=map, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+2018-05-23 23:22:34.904  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=vlalues, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
+```
+
+
+
 
