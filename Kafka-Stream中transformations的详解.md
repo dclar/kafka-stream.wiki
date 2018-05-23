@@ -113,3 +113,47 @@ value: filter your love
 2018-05-23 13:23:05.834  INFO 94613 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=love, count=1, start=Wed May 23 13:21:40 CST 2018, end=Wed May 23 13:23:20 CST 2018)
 ```
 
+# Inverse Filter
+Filter的 `Not` 操作，代码样例省略
+
+# flatMap
+
+flatMap指对KStream的流中，对每一个<key,value>的数据进行key或者value的修改，并且可以修改其type。
+
+## KStream → KStream  
+
+输入数据：
+<null,"test">  
+<null,"filter my love">
+
+### 代码样例
+
+``` java
+        /**
+         * FlatMap
+         *
+         * @param stream
+         */
+        void flatMap(KStream<Object, String> stream) {
+            System.out.println("#### Before flatmap : -------------------");
+            print(stream);
+            KStream<Object, String> transformed = stream.flatMap(
+                    // Here, we generate two output records for each input record.
+                    // We also change the key and value types.
+                    // Example: (345L, "Hello") -> ("HELLO", 1000), ("hello", 9000)
+                    // flatmap对于<key,value>的key和value都可以进行数值的改变
+                    (key, value) -> {
+                        List<KeyValue<Object, String>> result = new LinkedList<>();
+                        result.add(KeyValue.pair(value.toUpperCase(), "1000"));
+                        result.add(KeyValue.pair(value.toLowerCase(), "9000"));
+                        return result;
+                    }
+            );
+            System.out.println("#### After  flatmap : -------------------");
+            print(transformed);
+        }
+```
+### 测试结果
+
+
+# 
