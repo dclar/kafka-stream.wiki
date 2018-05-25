@@ -162,7 +162,7 @@ key:   hello | value: 9000
 ```
 # FlatMapValues
 
-#### 
+#### KStream → KStream
 类似于flatMap操作，但是这个操作只针对于value进行修改
 
 ### 代码样例
@@ -209,6 +209,26 @@ key:   null | value: vlalues
 2018-05-23 23:22:34.904  INFO 97605 --- [-StreamThread-1] wc.WordCountApplication$WordsConsumer    : value: WordCount(word=vlalues, count=1, start=Wed May 23 23:21:40 CST 2018, end=Wed May 23 23:23:20 CST 2018)
 ```
 
+# Foreach
 
+对于stream的<key，value>内容进行for each的循环操作，并且不会进行类型返回（void）。
+
+#### KStream → void
+
+以上所有的打印均为foreach的例子，暂略例子
+
+
+# -----------我是分界线-----------
+
+以上的例子可以看出，都是针对流式数据单条数据的format，重组等操作，然后再把新的流式数据打回到stream当中，而以下的操作就有“聚合操作”的概念了，即针对一系列的数据，或是某一时间段，或是某种特定类型的进行“成块”的数据的操作。
+
+---
+
+
+# GroupByKey
+
+
+
+#### KStream → KGroupedStream
 
 
